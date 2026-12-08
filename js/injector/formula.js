@@ -1782,7 +1782,7 @@ window.BooooooostFormula=class{
 			};
 			try
 			{
-				var formula=param.formula.value.replace(/"(?:\\[\s\S]|[^"\\])*"|(?<![!<>=])=(?!=)/g,(match) => match === '=' ? '==' : match);
+				var formula=param.formula.value.replace(/"(?:\\[\s\S]|[^"\\])*"|[!<>=]=+|=/g,(match) => match === '=' ? '==' : match);
 				var reserved=[];
 				for (var key in fieldInfos)
 					((fieldInfo) => {
